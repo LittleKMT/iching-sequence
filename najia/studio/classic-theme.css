@@ -1,0 +1,113 @@
+/* The classic app shares its markup, game code and storage between both themes. */
+html.najia-studio {
+  --blue: #25463a;
+  --pale: #e8eee4;
+  --cream: #f5f0e6;
+  --ink: #252e26;
+  --studio-paper: #fffdf7;
+  --studio-line: #d6cdbb;
+  --studio-red: #913e2c;
+  --studio-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "SimSun", serif;
+}
+.najia-studio body {
+  background: radial-gradient(ellipse at top, #fffaf0 0, transparent 520px), var(--cream);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+.najia-studio .shell > header {
+  position: relative;
+  margin: 3px 0 10px;
+  padding: 20px 8px 12px;
+  color: #fffaf0;
+  background: repeating-linear-gradient(90deg, transparent 0 34px, #ffffff0b 34px 35px), #233b31;
+  border: 1px solid #203a2e;
+  border-radius: 10px;
+}
+.najia-studio h1 {
+  color: #fffaf0;
+  font-family: var(--studio-serif);
+  font-size: calc(1.68rem * var(--scale));
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+.najia-studio .subtitle {
+  margin: 8px 0 0;
+  color: #e2e8d9;
+  line-height: 1.5;
+}
+.najia-studio #edition-link {
+  min-height: 44px !important;
+  margin: 4px 0 0 !important;
+  padding: 0 12px !important;
+  color: #edf2e9 !important;
+  background: transparent !important;
+  text-underline-offset: .23em;
+  text-decoration: underline !important;
+  font-size: calc(.84rem * var(--scale));
+}
+.najia-studio .controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 6px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.najia-studio .control-row { grid-column: 1 / -1; margin-bottom: 0; }
+.najia-studio .control-row.one { display: contents; }
+.najia-studio .control-row.one .control.full { grid-column: auto; }
+.najia-studio .control[data-mode="drawPractice"],
+.najia-studio .training-label { grid-column: 1 / -1; }
+.najia-studio .control {
+  min-width: 0;
+  border: 1px solid var(--studio-line);
+  border-radius: 7px;
+  color: var(--blue);
+  background: var(--studio-paper);
+  font-size: calc(1.16rem * var(--scale));
+  line-height: 1.2;
+  white-space: normal;
+}
+.najia-studio .control-row.one .control.full {
+  padding: 7px 2px;
+  font-size: calc(1.03rem * var(--scale));
+}
+.najia-studio .control-row.three .control {
+  font-size: calc(.9rem * var(--scale));
+}
+.najia-studio .control[data-mode="holdingQuiz"],
+.najia-studio .control[data-mode="trigram"] {
+  color: #783322;
+  border-color: #d6baac;
+  background: #f8ece2;
+  box-shadow: none;
+}
+.najia-studio .control.active {
+  color: #fffdf5;
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.najia-studio .stage-control { background: #eef1e8; }
+.najia-studio .training-label {
+  margin: 6px 0 0;
+  padding-left: 3px;
+  color: var(--studio-red);
+}
+.najia-studio :is(.section-title,.hex-name,.stats-title,.speed-title,.draw-target,.picker-name) {
+  font-family: var(--studio-serif);
+}
+.najia-studio :is(.card,.picker-item,.picker-sort,.practice-face,.holding-flash-topic,.practice-topic) {
+  border-color: var(--studio-line);
+  border-radius: 9px;
+}
+.najia-studio :is(.card,.picker-item,.practice-face) { background: var(--studio-paper); }
+.najia-studio .card { box-shadow: 0 5px 18px #3b352b0c; }
+.najia-studio :is(.picker-item,.control):hover { border-color: var(--blue); }
+.najia-studio :is(button,a):focus-visible { outline: 3px solid var(--studio-red); outline-offset: 2px; }
+.najia-studio .intro { color: #535d50; }
+.najia-studio .speed-home-icon { color: var(--studio-red); }
+.najia-studio .speed-stage-label { color: var(--studio-red); }
+@media (max-width: 620px) {
+  .najia-studio .shell { padding-inline: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.najia-studio { scroll-behavior: auto; }
+}
